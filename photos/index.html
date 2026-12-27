@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nH+AbJcGDi9utNdPt15IhfyOxlq1eguUbnBduDItuMo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMAjcrkGpVbTY2SGg9zc8GeI4LQcjvNIVKKTFvLCiJw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Photos of the tires we carry at Rivera's Auto Repair in Lilburn, GA. Tap a tire to see it bigger and get a price by text. Hablamos español.">
 <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
@@ -308,7 +308,7 @@ a.brand { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .phlink > svg { transition: none; } }
 /* "way more tires" band: the list is only a sample of what the shop can get */
 .more { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 28px; align-items: center; margin: 0 0 24px; padding: 22px 26px; background: var(--board); color: var(--board-fg); }
-.more-n { margin: 0; font-size: clamp(3rem, 7.5vw, 5.2rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.02em; color: var(--tag); white-space: nowrap; }
+.more-n { margin: 0; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.02em; color: var(--tag); white-space: nowrap; }
 .more-h { margin: 0 0 6px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); line-height: 1.05; }
 .more-tx p:last-child { margin: 0; color: var(--board-muted); }
 .more-go { display: inline-flex; align-items: center; gap: 8px; padding: 13px 16px; background: var(--tag); color: var(--tag-ink); font-weight: 800; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
@@ -317,7 +317,7 @@ a.brand { color: inherit; text-decoration: none; }
 .more-go:hover svg, .more-go:focus-visible svg { transform: translateX(4px); }
 .photospage .more { margin: 28px 0 0; }
 @media (min-width: 721px) and (max-width: 1060px) { .more { grid-template-columns: auto minmax(0, 1fr); } .more-n { grid-row: span 2; } .more-go { grid-column: 2; justify-self: start; } }
-@media (max-width: 720px) { .more { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px; } .more-go { justify-self: start; } }
+@media (max-width: 720px) { .more { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px; } .more-n { font-size: 2.4rem; } .more-go { justify-self: start; } }
 @media (prefers-reduced-motion: reduce) { .more-go svg { transition: none; } }
 .promise { margin-top: 24px; max-width: 52em; color: var(--muted); }
 .promise strong { color: var(--fg); }
@@ -489,8 +489,8 @@ footer a { color: var(--board-fg); }
       <a class="pcard" href="../tires/crosswind-mt.webp" data-g="crosswind-mt"><span class="ph-stage"><img src="../tires/crosswind-mt-480.webp" srcset="../tires/crosswind-mt-480.webp 480w, ../tires/crosswind-mt.webp 900w" sizes="(max-width: 720px) 46vw, (max-width: 1000px) 31vw, 220px" width="480" height="480" loading="lazy" decoding="async" alt="Crosswind M/T"></span><span class="pc-tx"><span class="pc-b">Crosswind</span><span class="pc-m">M/T</span><span class="pc-t" data-i18n="pt.mt">Mud-terrain M/T</span><span class="pc-sz">LT265/70R17</span></span></a>
     </div>
     <div class="more">
-      <p class="more-n wide" aria-hidden="true">1,000+</p>
-      <div class="more-tx"><p class="more-h wide" data-i18n="more.h2">Don't see your tire?</p><p data-i18n="more.p2">These 15 are just a few. We can get over 1,000 different tires in almost any size and brand. Ask us and we'll tell you what we can get.</p></div>
+      <p class="more-n wide" aria-hidden="true" data-i18n="more.n">Ask us</p>
+      <div class="more-tx"><p class="more-h wide" data-i18n="more.h2">Don't see your tire?</p><p data-i18n="more.p2">These 15 are just a few. Ask us for your size and brand and we'll tell you if we can get it.</p></div>
       <a class="more-go" href="../#quote"><span data-i18n="more.go">Ask about your tire</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12M10 4.5 15.5 10 10 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a>
     </div>
     <dialog class="tpop pv" id="pv" aria-labelledby="pv-model">
@@ -538,7 +538,7 @@ footer a { color: var(--board-fg); }
     'top.sub': 'Llame o mande un texto para su cotización',
     'hero.h1': 'Llantas <em>por menos.</em> Bien instaladas.',
     'hero.lead': 'Díganos qué carro maneja y qué llantas quiere. Le mandamos el precio por texto. Compre solo las llantas, o se las montamos y balanceamos en nuestro taller.',
-    'hero.p1': 'Precios bajos en llantas nuevas de cualquier medida y marca',
+    'hero.p1': 'Llantas nuevas. Pregúntenos por su medida y marca',
     'hero.p2': 'Frenos, cambios de aceite y muchas reparaciones en el mismo taller',
     'hero.p3': 'Hablamos español. Lo atendemos en su idioma.',
     'form.title': 'Pida su cotización hoy',
@@ -567,11 +567,12 @@ footer a { color: var(--board-fg); }
     'tp.art': 'El dibujo muestra el estilo de la banda, no la llanta exacta. Pídanos y le mandamos una foto real por texto.',
     'tp.quote': 'Pedir precio de esta llanta',
     'ph.title': 'Mire las llantas de cerca',
-    'more.h': 'Mucho más de lo que ve aquí',
-    'more.p': 'Estas son solo algunas de nuestras ofertas. Podemos conseguir más de 1,000 llantas diferentes, en casi cualquier medida y marca. ¿No ve la suya? Pregúntenos.',
+    'more.n': 'Pregunte',
+    'more.h': '¿No ve la suya aquí?',
+    'more.p': 'Estas son solo algunas de nuestras llantas. Pregúntenos por su medida y marca y le decimos si la conseguimos.',
     'more.go': 'Pregunte por su llanta',
     'more.h2': '¿No ve su llanta?',
-    'more.p2': 'Estas 15 son solo algunas. Podemos conseguir más de 1,000 llantas diferentes, en casi cualquier medida y marca. Pregúntenos y le decimos qué podemos conseguir.',
+    'more.p2': 'Estas 15 son solo algunas. Pregúntenos por su medida y marca y le decimos si la conseguimos.',
     'ph.link': 'Vea fotos de nuestras llantas',
     'ph.linksub': '15 llantas. Toque cualquier foto para verla más grande.',
     'ph.back': 'Volver a la página principal',
@@ -602,8 +603,8 @@ footer a { color: var(--board-fg); }
     'stk.mtlt': 'Lodo, 10 capas (LT)',
     'pick.title': 'Escoja cualquier llanta. Nosotros la buscamos.',
     'pick.sub': 'Escoja cómo quiere comprar. Revisamos qué hay disponible para su carro y le mandamos el precio por texto.',
-    'pick.low.t': 'El precio más bajo',
-    'pick.low.d': 'Necesita llantas nuevas y seguras y quiere gastar lo menos posible. Le damos el precio más bajo que podamos en las llantas que usted quiere.',
+    'pick.low.t': 'Cuidando el gasto',
+    'pick.low.d': 'Necesita llantas nuevas y seguras y quiere gastar lo menos posible. Díganos su presupuesto y le mandamos un precio por texto.',
     'pick.mid.t': 'La mejor por su precio',
     'pick.mid.d': 'Un nivel más arriba: duran más y hacen menos ruido, sin pagar de más. Le recomendamos una buena llanta para su manera de manejar.',
     'pick.brand.t': 'La llanta que usted quiere',
