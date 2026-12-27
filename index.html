@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o53971CV8yYbbaz3BOp0/XJuwPwSAI2ffXRRLKiwr+I=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SvL1GhLxfYkzJk9OgRBjoPkb6CuJ5gZtz5llxC8Z9wc=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="New tires, tire installation and auto repair in Lilburn, GA. Get a quote by text. Hablamos español.">
 <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
@@ -350,6 +350,9 @@ a.brand { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .phlink > svg { transition: none; } }
 /* "way more tires" band: the list is only a sample of what the shop can get */
 .more { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 28px; align-items: center; margin: 0 0 24px; padding: 22px 26px; background: var(--board); color: var(--board-fg); }
+.nyd { margin: 0; padding: 10px 16px; text-align: center; font-weight: 700; background: #ffd60a; color: #161513; }
+.nyd a { color: inherit; white-space: nowrap; }
+.nyd[hidden] { display: none; }
 .more-n { margin: 0; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.02em; color: var(--tag); white-space: nowrap; }
 .more-h { margin: 0 0 6px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); line-height: 1.05; }
 .more-tx p:last-child { margin: 0; color: var(--board-muted); }
@@ -517,6 +520,7 @@ footer a { color: var(--board-fg); }
   </defs>
 </svg>
 
+<p class="nyd" id="nyd"><span data-i18n="nyd">Open New Year's Day, Friday, January 1.</span> <a href="tel:+14432699338">(443) 269-9338</a></p>
 <header class="wrap">
   <div class="top">
     <div class="brand">Rivera's <span>Auto Repair</span></div>
@@ -829,7 +833,7 @@ footer a { color: var(--board-fg); }
 
 </main>
 <footer><div class="wrap"><span>Rivera's Auto Repair.</span> <span data-i18n="foot">Tire prices depend on size and availability. Installation is quoted separately.</span> <a class="ownerlink" href="#terms" data-i18n="foot.terms">Terms and privacy</a>
-<p class="social"><a href="new-tires/">New tires</a> · <a href="brakes/">Brakes</a> · <a href="check-engine/">Check engine light</a> · <a href="llantas/" lang="es">Llantas nuevas</a> · <a href="frenos/" lang="es">Frenos</a> · <a href="luz-check-engine/" lang="es">Luz de check engine</a></p>
+<p class="social"><a href="new-tires/">New tires</a> · <a href="brakes/">Brakes</a> · <a href="check-engine/">Check engine light</a> · <a href="car-wont-start/">Car won't start</a> · <a href="oil-change/">Oil change</a> · <a href="llantas/" lang="es">Llantas nuevas</a> · <a href="frenos/" lang="es">Frenos</a> · <a href="luz-check-engine/" lang="es">Luz de check engine</a> · <a href="carro-no-prende/" lang="es">Carro no prende</a> · <a href="cambio-de-aceite/" lang="es">Cambio de aceite</a></p>
 <p class="social"><span data-i18n="foot.follow">Follow the shop:</span> <a href="https://www.instagram.com/rivera.autorepair/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@rivera.auto.shop" target="_blank" rel="noopener">TikTok</a></p></div></footer>
 <nav class="mbar" aria-label="Contact">
   <a href="tel:+14432699338" data-i18n="bar.call">Call</a>
@@ -843,6 +847,7 @@ footer a { color: var(--board-fg); }
 (function () {
   var ES = {
     'hero.cta': 'Pida su cotización hoy', 'bar.call': 'Llamar', 'bar.text': 'Texto', 'bar.quote': 'Cotizar',
+    'nyd': 'Abrimos el Día de Año Nuevo, viernes 1 de enero.',
     'top.sub': 'Llame o mande un texto para su cotización',
     'hero.h1': 'Llantas <em>por menos.</em> Bien instaladas.',
     'hero.lead': 'Díganos qué carro maneja y qué llantas quiere. Le mandamos el precio por texto. Compre solo las llantas, o se las montamos y balanceamos en nuestro taller.',
@@ -975,6 +980,7 @@ footer a { color: var(--board-fg); }
     document.getElementById('q-err').hidden = true;
     if (remember) { try { localStorage.setItem('riveras-lang', lang); } catch (e) {} }
   }
+  if (Date.now() >= Date.UTC(2027, 0, 2, 5)) document.getElementById('nyd').hidden = true; // Jan 1 is over in Georgia
   document.getElementById('lang-en').addEventListener('click', function () { setLang('en', true); });
   document.getElementById('lang-es').addEventListener('click', function () { setLang('es', true); });
   var saved = null;
