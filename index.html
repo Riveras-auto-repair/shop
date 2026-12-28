@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9E5wFMRNO2Mcr2RmycwjbmlhwqddWG+FU9JFu7wlLz8=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CZMEKBWigm+QVSpkXXQCYAPMt7awDZ0nELYTiv4tx+g=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="New tires, tire installation and auto repair in Lilburn, GA. Get a quote by text. Hablamos español.">
 <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
@@ -373,6 +373,7 @@ a.brand { color: inherit; text-decoration: none; }
 .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 1px solid var(--board-line); }
 .svc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 6px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--board-line); }
 .svc h3 { color: var(--tag); }
+.svc h3 a { color: inherit; }
 .svc p { color: var(--board-muted); font-size: 0.97rem; }
 
 /* reviews */
@@ -744,13 +745,13 @@ footer a { color: var(--board-fg); }
       <p data-i18n="svc.sub">One shop for the whole car, from an oil change to an engine swap. Tell us what you need and we'll tell you if we do it.</p>
     </div>
     <div class="services">
-      <div class="svc"><h3 data-i18n="svc.1.t">Tire installation</h3><p data-i18n="svc.1.d">Mounting and balancing for the tires you buy from us.</p></div>
-      <div class="svc"><h3 data-i18n="svc.2.t">Brakes</h3><p data-i18n="svc.2.d">Pads, rotors and brake fluid, with a price before any work starts.</p></div>
-      <div class="svc"><h3 data-i18n="svc.3.t">Oil changes</h3><p data-i18n="svc.3.d">Conventional or synthetic oil for your car.</p></div>
-      <div class="svc"><h3 data-i18n="svc.5.t">Check engine light</h3><p data-i18n="svc.5.d">We read the code and tell you what it means in plain words.</p></div>
-      <div class="svc"><h3 data-i18n="svc.6.t">Engine work and swaps</h3><p data-i18n="svc.6.d">Big jobs too: engine repair, engine swaps and transmission work.</p></div>
-      <div class="svc"><h3 data-i18n="svc.7.t">Suspension and steering</h3><p data-i18n="svc.7.d">Shocks, struts, ball joints and tie rods for a tight, safe ride.</p></div>
-      <div class="svc"><h3 data-i18n="svc.8.t">Battery and electrical</h3><p data-i18n="svc.8.d">Batteries, alternators, starters and wiring problems.</p></div>
+      <div class="svc"><h3 data-i18n="svc.1.t"><a href="new-tires/">Tire installation</a></h3><p data-i18n="svc.1.d">Mounting and balancing for the tires you buy from us.</p></div>
+      <div class="svc"><h3 data-i18n="svc.2.t"><a href="brakes/">Brakes</a></h3><p data-i18n="svc.2.d">Pads, rotors and brake fluid, with a price before any work starts.</p></div>
+      <div class="svc"><h3 data-i18n="svc.3.t"><a href="oil-change/">Oil changes</a></h3><p data-i18n="svc.3.d">Conventional or synthetic oil for your car.</p></div>
+      <div class="svc"><h3 data-i18n="svc.5.t"><a href="check-engine/">Check engine light</a></h3><p data-i18n="svc.5.d">We read the code and tell you what it means in plain words.</p></div>
+      <div class="svc"><h3 data-i18n="svc.6.t"><a href="engine-repair/">Engine work and swaps</a></h3><p data-i18n="svc.6.d">Big jobs too: engine repair, engine swaps and transmission work.</p></div>
+      <div class="svc"><h3 data-i18n="svc.7.t"><a href="suspension/">Suspension and steering</a></h3><p data-i18n="svc.7.d">Shocks, struts, ball joints and tie rods for a tight, safe ride.</p></div>
+      <div class="svc"><h3 data-i18n="svc.8.t"><a href="car-wont-start/">Battery and electrical</a></h3><p data-i18n="svc.8.d">Batteries, alternators, starters and wiring problems.</p></div>
       <div class="svc"><h3 data-i18n="svc.9.t">Anything else</h3><p data-i18n="svc.9.d">Don't see your problem here? Tell us what's going on and we'll quote it.</p></div>
     </div>
   </div>
@@ -927,14 +928,14 @@ footer a { color: var(--board-fg); }
     'pick.cta': 'Pedir mi cotización', 'pick.start': 'Empezar mi cotización',
     'pick.promise': '<strong>Nuestra promesa:</strong> le avisamos si podemos conseguir la llanta que escogió. Si no, le ofrecemos llantas parecidas para que usted escoja. El tiempo de entrega depende de la llanta, así que llámenos al <a href="tel:+14432699338">(443) 269-9338</a> y le respondemos lo más pronto posible.',
     'svc.title': 'Más que llantas', 'svc.sub': 'Un solo taller para todo su carro, desde un cambio de aceite hasta un cambio de motor. Díganos qué necesita y le decimos si lo hacemos.',
-    'svc.7.t': 'Suspensión y dirección', 'svc.7.d': 'Amortiguadores, struts, rótulas y terminales para un manejo firme y seguro.',
-    'svc.8.t': 'Batería y sistema eléctrico', 'svc.8.d': 'Baterías, alternadores, marchas y problemas de cableado.',
+    'svc.7.t': '<a href="suspension-y-direccion/">Suspensión y dirección</a>', 'svc.7.d': 'Amortiguadores, struts, rótulas y terminales para un manejo firme y seguro.',
+    'svc.8.t': '<a href="carro-no-prende/">Batería y sistema eléctrico</a>', 'svc.8.d': 'Baterías, alternadores, marchas y problemas de cableado.',
     'svc.9.t': 'Cualquier otra cosa', 'svc.9.d': '¿No ve su problema aquí? Díganos qué pasa y le cotizamos.',
-    'svc.1.t': 'Instalación de llantas', 'svc.1.d': 'Montaje y balanceo de las llantas que nos compra.',
-    'svc.2.t': 'Frenos', 'svc.2.d': 'Balatas, discos y líquido de frenos, con el precio antes de empezar el trabajo.',
-    'svc.3.t': 'Cambios de aceite', 'svc.3.d': 'Aceite convencional o sintético para su carro.',
-    'svc.5.t': 'Luz de check engine', 'svc.5.d': 'Leemos el código y le explicamos qué significa en palabras sencillas.',
-    'svc.6.t': 'Motores y cambios de motor', 'svc.6.d': 'También trabajos grandes: reparación de motor, cambios de motor y transmisiones.',
+    'svc.1.t': '<a href="llantas/">Instalación de llantas</a>', 'svc.1.d': 'Montaje y balanceo de las llantas que nos compra.',
+    'svc.2.t': '<a href="frenos/">Frenos</a>', 'svc.2.d': 'Balatas, discos y líquido de frenos, con el precio antes de empezar el trabajo.',
+    'svc.3.t': '<a href="cambio-de-aceite/">Cambios de aceite</a>', 'svc.3.d': 'Aceite convencional o sintético para su carro.',
+    'svc.5.t': '<a href="luz-check-engine/">Luz de check engine</a>', 'svc.5.d': 'Leemos el código y le explicamos qué significa en palabras sencillas.',
+    'svc.6.t': '<a href="reparacion-de-motor/">Motores y cambios de motor</a>', 'svc.6.d': 'También trabajos grandes: reparación de motor, cambios de motor y transmisiones.',
     'work.title': 'Carros que hemos trabajado', 'work.sub': 'Algunos de los trabajos que han pasado por el taller.',
     'how.title': 'Cómo funciona',
     'how.1.t': 'Díganos qué carro tiene', 'how.1.d': 'Ponga el año, la marca y el modelo, y lo que necesita.',
