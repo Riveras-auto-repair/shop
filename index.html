@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-thHxtqA/A2PSVh+kYPCFxNdYWeRomriKcr4sOrMxUy8=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C1j84lKZ2F39J7ul6zRiovtrDNt2wMM9c/3HMuvFSdo=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="New tires, tire installation and auto repair in Lilburn, GA. Get a quote by text. Hablamos español.">
 <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
@@ -981,6 +981,7 @@ footer a { color: var(--board-fg); }
     document.getElementById('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
     document.getElementById('lang-es').setAttribute('aria-pressed', String(lang === 'es'));
     document.getElementById('q-err').hidden = true;
+    if (sending) form.querySelector('button[type=submit] span').textContent = MSG[lang].sending;
     if (remember) { try { localStorage.setItem('riveras-lang', lang); } catch (e) {} }
   }
   if (Date.now() >= Date.UTC(2027, 0, 2, 5)) document.getElementById('nyd').hidden = true; // Jan 1 is over in Georgia
