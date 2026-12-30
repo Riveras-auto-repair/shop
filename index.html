@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CZMEKBWigm+QVSpkXXQCYAPMt7awDZ0nELYTiv4tx+g=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-thHxtqA/A2PSVh+kYPCFxNdYWeRomriKcr4sOrMxUy8=' 'sha256-PMcRwuaxeQ2T/f+j2hl3Su5vzNSg9jlJNWvWnXQP1IQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="New tires, tire installation and auto repair in Lilburn, GA. Get a quote by text. Hablamos español.">
 <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
@@ -956,10 +956,10 @@ footer a { color: var(--board-fg); }
   var MSG = {
     en: { from: 'Quote request from', subject: 'Quote request', car: 'Car', needs: 'Needs', size: 'Tire size', count: 'How many', type: 'Type', kind: 'Priority', tire: 'Wants', notes: 'Notes',
           eCar: 'Add your car\'s make and model so we can price the right parts.', eNeed: 'Pick at least one thing you need.',
-          eName: 'Add your name.', ePhone: 'Add a 10 digit phone number so we can text your price.' },
+          eName: 'Add your name.', ePhone: 'Add a 10 digit phone number so we can text your price.', sending: 'Sending...' },
     es: { from: 'Solicitud de cotización de', subject: 'Solicitud de cotización', car: 'Carro', needs: 'Necesita', size: 'Medida', count: 'Cuántas', type: 'Tipo', kind: 'Prioridad', tire: 'Quiere', notes: 'Notas',
           eCar: 'Ponga la marca y el modelo de su carro para darle el precio correcto.', eNeed: 'Escoja al menos una cosa que necesita.',
-          eName: 'Ponga su nombre.', ePhone: 'Ponga un número de teléfono de 10 dígitos para mandarle el precio.' }
+          eName: 'Ponga su nombre.', ePhone: 'Ponga un número de teléfono de 10 dígitos para mandarle el precio.', sending: 'Enviando...' }
   };
 
   /* Where requests go. INBOX_URL is the shop's request list (empty = customers send by text or email). */
@@ -1157,8 +1157,10 @@ footer a { color: var(--board-fg); }
   })();
   document.getElementById('bar-sms').addEventListener('click', function () { this.href = 'sms:+14432699338?&body=' + encodeURIComponent((lang === 'es' ? 'Hola, necesito una cotización.' : 'Hi, I need a quote.') + ' (' + CAME + ')'); });
 
+  var sending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var m = MSG[lang];
     var needs = Array.prototype.slice.call(form.querySelectorAll('.checks label')).filter(function (l) { return l.querySelector('input').checked; }).map(function (l) { return l.textContent.trim(); });
     var car = [val('q-year'), val('q-make'), val('q-model')].filter(Boolean).join(' ');
@@ -1190,16 +1192,24 @@ footer a { color: var(--board-fg); }
     var text = head + '\n' + lines.join('\n') + '\n(' + CAME + ')';
     document.getElementById('s-sms').href = 'sms:+14432699338?&body=' + encodeURIComponent(text);
     document.getElementById('s-mail').href = 'mailto:' + SHOP_EMAIL + '?subject=' + encodeURIComponent(m.subject + ': ' + car) + '&body=' + encodeURIComponent(text);
-    var auto = !!INBOX_URL;
-    if (auto) {
-      try {
-        fetch(INBOX_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ name: val('q-name'), phone: val('q-phone'), car: car, needs: needs.join(', '), details: lines.join('\n'), lang: lang }) });
-      } catch (x) {}
+    /* "Request received" shows only after the inbox answers ok. No answer in 15 seconds = the text and email buttons. */
+    function show(auto) {
+      clearTimeout(timer);
+      if (done) return;
+      done = true; sending = false;
+      btn.disabled = false; btnText.textContent = (lang === 'es' ? ES : EN)['form.send'];
+      sent.classList.toggle('auto', auto);
+      form.hidden = true; sent.hidden = false;
+      sent.scrollIntoView({ block: 'start' });
     }
-    sent.classList.toggle('auto', auto);
-    form.hidden = true; sent.hidden = false;
-    sent.scrollIntoView({ block: 'start' });
+    var done = false, timer, btn = form.querySelector('button[type=submit]'), btnText = btn.querySelector('span');
+    if (!INBOX_URL || !window.fetch) { show(false); return; }
+    sending = true; btn.disabled = true; btnText.textContent = m.sending;
+    timer = setTimeout(function () { show(false); }, 15000);
+    fetch(INBOX_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name: val('q-name'), phone: val('q-phone'), car: car, details: lines.join('\n'), lang: lang, came: CAME }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { show(!!(j && j.ok === true)); }, function () { show(false); });
   });
   document.getElementById('s-again').addEventListener('click', function () {
     form.reset(); syncTireFields(); sent.hidden = true; form.hidden = false;
